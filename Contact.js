@@ -129,34 +129,21 @@ class AddressBook {
     }
 }
 
+let myAddressBook = new AddressBook();
+
 try {
-    const addressBook = new AddressBook();
-
-    let contact1 = new Contact(
-        "John",
-        "Smith",
-        "MG Road",
-        "Chennai",
-        "TamilNadu",
-        "600001",
-        "9876543210",
-        "john.smith@mail.com"
-    );
-
-    let duplicateContact = new Contact(
-        "John",
-        "Smith",     
-        "Anna Nagar",
-        "Chennai",
-        "TamilNadu",
-        "600040",
-        "9876504321",
-        "john.duplicate@mail.com"
-    );
-
-    addressBook.addContact(contact1);
-    addressBook.addContact(duplicateContact);  
-
+    myAddressBook.addContact(new Contact("John", "Doe", "MG Road", "Chennai", "Tamil Nadu", "600001", "9876543210", "john@mail.com"));
+    myAddressBook.addContact(new Contact("Sara", "Khan", "Brigade Road", "Bengaluru", "Karnataka", "560001", "9876501234", "sara@mail.com"));
+    myAddressBook.addContact(new Contact("Mike", "Tyson", "Anna Nagar", "Chennai", "Tamil Nadu", "600040", "9876543211", "mike@mail.com"));
+    myAddressBook.addContact(new Contact("Priya", "Sharma", "Bandra West", "Mumbai", "Maharashtra", "400050", "9876504321", "priya@mail.com"));
 } catch (error) {
-    console.log("Error:", error.message);
+    console.log(error.message);
 }
+// uc 8
+console.log("Search by City - Chennai:");
+let cityResults = myAddressBook.contactList.filter(c => c.city.toLowerCase() === "chennai".toLowerCase());
+cityResults.forEach(c => console.log(c.toString()));
+
+console.log("\nSearch by State - Karnataka:");
+let stateResults = myAddressBook.contactList.filter(c => c.state.toLowerCase() === "karnataka".toLowerCase());
+stateResults.forEach(c => console.log(c.toString()));
