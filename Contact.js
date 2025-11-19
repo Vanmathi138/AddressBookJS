@@ -121,6 +121,34 @@ class AddressBook {
         console.log("Contact added successfully!");
     }
 
+    // uc 9
+    viewByCity(city) {
+        const personsInCity = this.contactList
+            .filter(c => c.city.toLowerCase() === city.toLowerCase());
+
+        if (personsInCity.length === 0) {
+            console.log(`No contacts found in city: ${city}`);
+            return;
+        }
+
+        console.log(`\nContacts in city: ${city}`);
+        personsInCity.forEach(c => console.log(c.toString()));
+    }
+
+    viewByState(state) {
+        const personsInState = this.contactList
+            .filter(c => c.state.toLowerCase() === state.toLowerCase());
+
+        if (personsInState.length === 0) {
+            console.log(`No contacts found in state: ${state}`);
+            return;
+        }
+
+        console.log(`\nContacts in state: ${state}`);
+        personsInState.forEach(c => console.log(c.toString()));
+    }
+
+    
     viewContacts() {
         console.log("\n--- Address Book Contacts ---");
         this.contactList.forEach((c, index) => {
@@ -139,11 +167,6 @@ try {
 } catch (error) {
     console.log(error.message);
 }
-// uc 8
-console.log("Search by City - Chennai:");
-let cityResults = myAddressBook.contactList.filter(c => c.city.toLowerCase() === "chennai".toLowerCase());
-cityResults.forEach(c => console.log(c.toString()));
 
-console.log("\nSearch by State - Karnataka:");
-let stateResults = myAddressBook.contactList.filter(c => c.state.toLowerCase() === "karnataka".toLowerCase());
-stateResults.forEach(c => console.log(c.toString()));
+myAddressBook.viewByCity("Chennai");
+myAddressBook.viewByState("Karnataka");
