@@ -158,6 +158,28 @@ class AddressBook {
         sortedList.forEach(c => console.log(c.toString()));
     }
 
+    // uc 12
+    sortByCity() {
+        const sorted = [...this.contactList].sort((a, b) =>
+            a.city.toLowerCase().localeCompare(b.city.toLowerCase())
+        );
+        console.log("\n--- Address Book Sorted by City ---");
+        sorted.forEach(c => console.log(c.toString()));
+    }
+    sortByState() {
+        const sorted = [...this.contactList].sort((a, b) =>
+            a.state.toLowerCase().localeCompare(b.state.toLowerCase())
+        );
+        console.log("\n--- Address Book Sorted by State ---");
+        sorted.forEach(c => console.log(c.toString()));
+    }
+    sortByZip() {
+        const sorted = [...this.contactList].sort((a, b) => a.zip - b.zip);
+        console.log("\n--- Address Book Sorted by ZIP ---");
+        sorted.forEach(c => console.log(c.toString()));
+    }
+
+    
     viewContacts() {
         console.log("\n--- Address Book Contacts ---");
         this.contactList.forEach((c, index) => {
@@ -169,12 +191,16 @@ class AddressBook {
 let myAddressBook = new AddressBook();
 
 try {
-    myAddressBook.addContact(new Contact("John", "Doe", "MG Road", "Chennai", "Tamil Nadu", "600001", "9876543210", "john@mail.com"));
-    myAddressBook.addContact(new Contact("Sara", "Khan", "Brigade Road", "Bengaluru", "Karnataka", "560001", "9876501234", "sara@mail.com"));
-    myAddressBook.addContact(new Contact("Mike", "Tyson", "Anna Nagar", "Chennai", "Tamil Nadu", "600040", "9876543211", "mike@mail.com"));
+    myAddressBook.addContact(new Contact("John", "Doe", "MG Road", "Chennai", "Tamil Nadu", 600001, "9876543210", "john@mail.com"));
+    myAddressBook.addContact(new Contact("Sara", "Khan", "Brigade Road", "Bengaluru", "Karnataka", 560001, "9876501234", "sara@mail.com"));
+    myAddressBook.addContact(new Contact("Mike", "Tyson", "Anna Nagar", "Chennai", "Tamil Nadu", 600040, "9876543211", "mike@mail.com"));
+    myAddressBook.addContact(new Contact("Priya", "Sharma", "Bandra West", "Mumbai", "Maharashtra", 400050, "9876544321", "priya@mail.com"));
 } catch (error) {
     console.log(error.message);
 }
 
-myAddressBook.sortByName();
+myAddressBook.sortByCity();
+myAddressBook.sortByState();
+myAddressBook.sortByZip();
+
 
