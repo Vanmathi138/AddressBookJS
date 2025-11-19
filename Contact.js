@@ -36,7 +36,7 @@ class Contact {
 }
 class AddressBook {
     constructor() {
-        this.contactList = [];   
+        this.contactList = [];
     }
 
     addContact(contact) {
@@ -51,6 +51,53 @@ class AddressBook {
 
         this.contactList.push(contact);
         console.log("Contact added successfully!");
+    }
+
+    //Uc4 - Edit Contact
+    editContact(firstName, lastName, newData) {
+
+        let contact = this.contactList.find(c =>
+            c.firstName === firstName && c.lastName === lastName
+        );
+
+        if (!contact) {
+            throw new Error("Contact not found!");
+        }
+
+        const namePattern = /^[A-Z][a-zA-Z]{2,}$/;
+        const addressPattern = /^[A-Za-z0-9\s]{4,}$/;
+        const cityStatePattern = /^[A-Za-z\s]{4,}$/;
+        const zipPattern = /^[1-9][0-9]{5}$/;
+        const phonePattern = /^[6-9][0-9]{9}$/;
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+        if (newData.firstName && !namePattern.test(newData.firstName))
+            throw new Error("Invalid First Name!");
+
+        if (newData.lastName && !namePattern.test(newData.lastName))
+            throw new Error("Invalid Last Name!");
+
+        if (newData.address && !addressPattern.test(newData.address))
+            throw new Error("Invalid Address!");
+
+        if (newData.city && !cityStatePattern.test(newData.city))
+            throw new Error("Invalid City!");
+
+        if (newData.state && !cityStatePattern.test(newData.state))
+            throw new Error("Invalid State!");
+
+        if (newData.zip && !zipPattern.test(newData.zip))
+            throw new Error("Invalid Zip Code!");
+
+        if (newData.phoneNumber && !phonePattern.test(newData.phoneNumber))
+            throw new Error("Invalid Phone Number!");
+
+        if (newData.email && !emailPattern.test(newData.email))
+            throw new Error("Invalid Email!");
+
+        Object.assign(contact, newData);
+
+        console.log("Contact updated successfully!");
     }
 
     viewContacts() {
@@ -74,19 +121,14 @@ try {
         "john.smith@mail.com"
     );
 
-    let contact2 = new Contact(
-        "Van",
-        "Mathi",
-        "Anna Nagar",
-        "Chennai",
-        "TamilNadu",
-        "600040",
-        "9876501234",
-        "vanmathi@mail.com"
-    );
-
     addressBook.addContact(contact1);
-    addressBook.addContact(contact2);
+
+    addressBook.editContact("John", "Smith", {
+        address: "Anna Nagar",
+        city: "Chennai",
+        zip: "600040",
+        phoneNumber: "9876504321"
+    });
 
     addressBook.viewContacts();
 
