@@ -1,28 +1,21 @@
 class Contact {
     constructor(firstName, lastName, address, city, state, zip, phoneNumber, email) {
-        if (!namePattern.test(firstName)) 
-            throw new Error("Invalid First Name! Should start with Capital & min 3 chars.");
 
-        if (!namePattern.test(lastName)) 
-            throw new Error("Invalid Last Name! Should start with Capital & min 3 chars.");
+        const namePattern = /^[A-Z][a-zA-Z]{2,}$/;
+        const addressPattern = /^[A-Za-z0-9\s]{4,}$/;
+        const cityStatePattern = /^[A-Za-z\s]{4,}$/;
+        const zipPattern = /^[1-9][0-9]{5}$/;
+        const phonePattern = /^[6-9][0-9]{9}$/;
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
 
-        if (!addressPattern.test(address)) 
-            throw new Error("Invalid Address! Minimum 4 characters required.");
-
-        if (!cityStatePattern.test(city)) 
-            throw new Error("Invalid City! Minimum 4 alphabetic characters required.");
-
-        if (!cityStatePattern.test(state)) 
-            throw new Error("Invalid State! Minimum 4 alphabetic characters required.");
-
-        if (!zipPattern.test(zip)) 
-            throw new Error("Invalid ZIP! Should be 6 digits.");
-
-        if (!phonePattern.test(phoneNumber)) 
-            throw new Error("Invalid Phone Number! Must be valid 10-digit mobile.");
-
-        if (!emailPattern.test(email)) 
-            throw new Error("Invalid Email ID!");
+        if (!namePattern.test(firstName)) throw new Error("Invalid First Name");
+        if (!namePattern.test(lastName)) throw new Error("Invalid Last Name");
+        if (!addressPattern.test(address)) throw new Error("Invalid Address");
+        if (!cityStatePattern.test(city)) throw new Error("Invalid City");
+        if (!cityStatePattern.test(state)) throw new Error("Invalid State");
+        if (!zipPattern.test(zip)) throw new Error("Invalid ZIP Code");
+        if (!phonePattern.test(phoneNumber)) throw new Error("Invalid Phone Number");
+        if (!emailPattern.test(email)) throw new Error("Invalid Email");
 
         this.firstName = firstName;
         this.lastName = lastName;
@@ -35,92 +28,42 @@ class Contact {
     }
 
     toString() {
-        return `
-        ${this.firstName} ${this.lastName}
-        Address: ${this.address}, ${this.city}, ${this.state} - ${this.zip}
-        Phone: ${this.phoneNumber}
-        Email: ${this.email}`;
+        return `${this.firstName} 
+        ${this.lastName}, ${this.address}, 
+        ${this.city}, ${this.state}, ${this.zip}, 
+        ${this.phoneNumber}, ${this.email}`;
     }
 }
-
 class AddressBook {
     constructor() {
-        this.contacts = [];
+        this.contactList = [];   
     }
-    
 
     addContact(contact) {
-        
-        let exists = this.contacts.some(c =>
+        const duplicate = this.contactList.some(c =>
             c.firstName === contact.firstName &&
             c.lastName === contact.lastName
         );
 
-        if (exists) {
-            console.log("Contact already exists!");
-            return;
+        if (duplicate) {
+            throw new Error("Contact already exists in Address Book!");
         }
 
-        this.contacts.push(contact);
+        this.contactList.push(contact);
         console.log("Contact added successfully!");
     }
 
-    viewAllContacts() {
-        if (this.contacts.length === 0) {
-            console.log("No contacts available.");
-            return;
-        }
-
-        this.contacts.forEach((c, index) => {
-            console.log(`\nContact ${index + 1}:`);
-            console.log(c.toString());
+    viewContacts() {
+        console.log("\n--- Address Book Contacts ---");
+        this.contactList.forEach((c, index) => {
+            console.log(`Contact ${index + 1}: ${c.toString()}`);
         });
     }
-
-    editContact(firstName, lastName, newData) {
-        let contact = this.contacts.find(c =>
-            c.firstName === firstName && c.lastName === lastName
-        );
-
-        if (!contact) {
-            console.log("Contact not found!");
-            return;
-        }
-
-        Object.assign(contact, newData);
-        console.log("Contact updated successfully!");
-    }
-
-    deleteContact(firstName, lastName) {
-        let initialLength = this.contacts.length;
-
-        this.contacts = this.contacts.filter(c =>
-            !(c.firstName === firstName && c.lastName === lastName)
-        );
-
-        if (this.contacts.length < initialLength) {
-            console.log("Contact deleted successfully!");
-        } else {
-            console.log("Contact not found!");
-        }
-    }
-
-    countContacts() {
-        return this.contacts.length;
-    }
 }
-
-const namePattern = /^[A-Z][a-zA-Z]{2,}$/;           
-const addressPattern = /^[A-Za-z0-9\s]{4,}$/;         
-const cityStatePattern = /^[A-Za-z\s]{4,}$/;          
-const zipPattern = /^[1-9][0-9]{5}$/;                
-const phonePattern = /^[6-9][0-9]{9}$/;              
-const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
-
-const addressBook = new AddressBook();
-
 try {
-    let contact = new Contact(
+    const addressBook = new AddressBook();
+
+    let contact1 = new Contact(
         "John",
         "Smith",
         "MG Road",
@@ -128,11 +71,25 @@ try {
         "TamilNadu",
         "600001",
         "9876543210",
-        "john.smith@email.com"
+        "john.smith@mail.com"
     );
 
-    console.log("Contact Created Successfully!");
-    console.log(contact.toString());
+    let contact2 = new Contact(
+        "Van",
+        "Mathi",
+        "Anna Nagar",
+        "Chennai",
+        "TamilNadu",
+        "600040",
+        "9876501234",
+        "vanmathi@mail.com"
+    );
+
+    addressBook.addContact(contact1);
+    addressBook.addContact(contact2);
+
+    addressBook.viewContacts();
+
 } catch (error) {
-    console.log(error.message);
+    console.log("Error:", error.message);
 }
