@@ -146,6 +146,17 @@ class AddressBook {
         personsInState.forEach(c => console.log(c.toString()));
     }
 
+    // uc 11
+    sortByName() {
+        const sortedList = [...this.contactList].sort((a, b) => {
+            const nameA = (a.firstName + " " + a.lastName).toLowerCase();
+            const nameB = (b.firstName + " " + b.lastName).toLowerCase();
+            return nameA.localeCompare(nameB); 
+        });
+
+        console.log("\n--- Address Book Sorted by Name ---");
+        sortedList.forEach(c => console.log(c.toString()));
+    }
 
     viewContacts() {
         console.log("\n--- Address Book Contacts ---");
@@ -161,11 +172,9 @@ try {
     myAddressBook.addContact(new Contact("John", "Doe", "MG Road", "Chennai", "Tamil Nadu", "600001", "9876543210", "john@mail.com"));
     myAddressBook.addContact(new Contact("Sara", "Khan", "Brigade Road", "Bengaluru", "Karnataka", "560001", "9876501234", "sara@mail.com"));
     myAddressBook.addContact(new Contact("Mike", "Tyson", "Anna Nagar", "Chennai", "Tamil Nadu", "600040", "9876543211", "mike@mail.com"));
-    myAddressBook.addContact(new Contact("Priya", "Sharma", "Bandra West", "Mumbai", "Maharashtra", "400050", "9876504321", "priya@mail.com"));
 } catch (error) {
     console.log(error.message);
 }
 
-console.log(`Number of contacts in Chennai: ${myAddressBook.countByCity("Chennai")}`);
-console.log(`Number of contacts in Tamil Nadu: ${myAddressBook.countByState("Tamil Nadu")}`);
+myAddressBook.sortByName();
 
