@@ -1,5 +1,29 @@
 class Contact {
     constructor(firstName, lastName, address, city, state, zip, phoneNumber, email) {
+        if (!namePattern.test(firstName)) 
+            throw new Error("Invalid First Name! Should start with Capital & min 3 chars.");
+
+        if (!namePattern.test(lastName)) 
+            throw new Error("Invalid Last Name! Should start with Capital & min 3 chars.");
+
+        if (!addressPattern.test(address)) 
+            throw new Error("Invalid Address! Minimum 4 characters required.");
+
+        if (!cityStatePattern.test(city)) 
+            throw new Error("Invalid City! Minimum 4 alphabetic characters required.");
+
+        if (!cityStatePattern.test(state)) 
+            throw new Error("Invalid State! Minimum 4 alphabetic characters required.");
+
+        if (!zipPattern.test(zip)) 
+            throw new Error("Invalid ZIP! Should be 6 digits.");
+
+        if (!phonePattern.test(phoneNumber)) 
+            throw new Error("Invalid Phone Number! Must be valid 10-digit mobile.");
+
+        if (!emailPattern.test(email)) 
+            throw new Error("Invalid Email ID!");
+
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;
@@ -18,10 +42,12 @@ class Contact {
         Email: ${this.email}`;
     }
 }
+
 class AddressBook {
     constructor() {
         this.contacts = [];
     }
+    
 
     addContact(contact) {
         
@@ -83,44 +109,30 @@ class AddressBook {
         return this.contacts.length;
     }
 }
-// Creating Address Book
+
+const namePattern = /^[A-Z][a-zA-Z]{2,}$/;           
+const addressPattern = /^[A-Za-z0-9\s]{4,}$/;         
+const cityStatePattern = /^[A-Za-z\s]{4,}$/;          
+const zipPattern = /^[1-9][0-9]{5}$/;                
+const phonePattern = /^[6-9][0-9]{9}$/;              
+const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
 const addressBook = new AddressBook();
 
-// Creating contacts
-const contact1 = new Contact(
-    "Vanmathi",
-    "S",
-    "123, Anna Nagar",
-    "Chennai",
-    "Tamil Nadu",
-    "600040",
-    "9876543210",
-    "vanmathi@test.com"
-);
+try {
+    let contact = new Contact(
+        "John",
+        "Smith",
+        "MG Road",
+        "Chennai",
+        "TamilNadu",
+        "600001",
+        "9876543210",
+        "john.smith@email.com"
+    );
 
-const contact2 = new Contact(
-    "John",
-    "Doe",
-    "45, MG Road",
-    "Bengaluru",
-    "Karnataka",
-    "560001",
-    "9876501234",
-    "john.doe@example.com"
-);
-
-// Adding contacts
-addressBook.addContact(contact1);
-addressBook.addContact(contact2);
-
-// Viewing contacts
-addressBook.viewAllContacts();
-
-// Editing a contact
-addressBook.editContact("Vanmathi", "S", { city: "Coimbatore", zip: "641001" });
-
-// Deleting a contact
-addressBook.deleteContact("John", "Doe");
-
-// Count contacts
-console.log("Total Contacts =", addressBook.countContacts());
+    console.log("Contact Created Successfully!");
+    console.log(contact.toString());
+} catch (error) {
+    console.log(error.message);
+}
