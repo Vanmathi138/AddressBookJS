@@ -100,6 +100,21 @@ class AddressBook {
         console.log("Contact updated successfully!");
     }
 
+    //Uc 5 - Delete
+    deleteContact(firstName, lastName) {
+        const initialLength = this.contactList.length;
+
+        this.contactList = this.contactList.filter(c =>
+            !(c.firstName === firstName && c.lastName === lastName)
+        );
+
+        if (this.contactList.length === initialLength) {
+            throw new Error("Contact not found! Cannot delete.");
+        }
+
+        console.log("Contact deleted successfully!");
+    }
+
     viewContacts() {
         console.log("\n--- Address Book Contacts ---");
         this.contactList.forEach((c, index) => {
@@ -107,6 +122,8 @@ class AddressBook {
         });
     }
 }
+
+
 try {
     const addressBook = new AddressBook();
 
@@ -121,14 +138,21 @@ try {
         "john.smith@mail.com"
     );
 
-    addressBook.addContact(contact1);
+    let contact2 = new Contact(
+        "Emma",
+        "Jones",
+        "Anna Nagar",
+        "Chennai",
+        "TamilNadu",
+        "600040",
+        "9876501234",
+        "emma.jones@mail.com"
+    );
 
-    addressBook.editContact("John", "Smith", {
-        address: "Anna Nagar",
-        city: "Chennai",
-        zip: "600040",
-        phoneNumber: "9876504321"
-    });
+    addressBook.addContact(contact1);
+    addressBook.addContact(contact2);
+
+    addressBook.deleteContact("Emma", "Jones");
 
     addressBook.viewContacts();
 
