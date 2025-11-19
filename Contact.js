@@ -115,6 +115,11 @@ class AddressBook {
         console.log("Contact deleted successfully!");
     }
 
+    //uc 6
+    countContacts() {
+        return this.contactList.reduce((count) => count + 1, 0);
+    }
+
     viewContacts() {
         console.log("\n--- Address Book Contacts ---");
         this.contactList.forEach((c, index) => {
@@ -152,9 +157,7 @@ try {
     addressBook.addContact(contact1);
     addressBook.addContact(contact2);
 
-    addressBook.deleteContact("Emma", "Jones");
-
-    addressBook.viewContacts();
+    console.log("Total Contacts =", addressBook.countContacts());
 
 } catch (error) {
     console.log("Error:", error.message);
