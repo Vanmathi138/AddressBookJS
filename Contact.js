@@ -39,20 +39,6 @@ class AddressBook {
         this.contactList = [];
     }
 
-    addContact(contact) {
-        const duplicate = this.contactList.some(c =>
-            c.firstName === contact.firstName &&
-            c.lastName === contact.lastName
-        );
-
-        if (duplicate) {
-            throw new Error("Contact already exists in Address Book!");
-        }
-
-        this.contactList.push(contact);
-        console.log("Contact added successfully!");
-    }
-
     //Uc4 - Edit Contact
     editContact(firstName, lastName, newData) {
 
@@ -120,6 +106,21 @@ class AddressBook {
         return this.contactList.reduce((count) => count + 1, 0);
     }
 
+    // uc 7
+    addContact(contact) {
+    const duplicateCount = this.contactList
+        .filter(c => c.firstName === contact.firstName)        
+        .filter(c => c.lastName === contact.lastName)           
+        .reduce(count => count + 1, 0);                         
+
+    if (duplicateCount > 0) {
+        throw new Error("Duplicate Entry! This person already exists.");
+    }
+
+        this.contactList.push(contact);
+        console.log("Contact added successfully!");
+    }
+
     viewContacts() {
         console.log("\n--- Address Book Contacts ---");
         this.contactList.forEach((c, index) => {
@@ -127,7 +128,6 @@ class AddressBook {
         });
     }
 }
-
 
 try {
     const addressBook = new AddressBook();
@@ -143,21 +143,19 @@ try {
         "john.smith@mail.com"
     );
 
-    let contact2 = new Contact(
-        "Emma",
-        "Jones",
+    let duplicateContact = new Contact(
+        "John",
+        "Smith",     
         "Anna Nagar",
         "Chennai",
         "TamilNadu",
         "600040",
-        "9876501234",
-        "emma.jones@mail.com"
+        "9876504321",
+        "john.duplicate@mail.com"
     );
 
     addressBook.addContact(contact1);
-    addressBook.addContact(contact2);
-
-    console.log("Total Contacts =", addressBook.countContacts());
+    addressBook.addContact(duplicateContact);  
 
 } catch (error) {
     console.log("Error:", error.message);
